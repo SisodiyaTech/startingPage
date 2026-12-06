@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Start Page — Personal Dashboard</title>
+
+    <!-- Google Fonts: Space Grotesk (Display Clock) & Plus Jakarta Sans (UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="dark-glass">
+    <!-- Full-Viewport Background Layer & Readability Overlay -->
+    <div id="bgLayer" class="bg-layer" aria-hidden="true"></div>
+    <div id="bgOverlay" class="bg-overlay" aria-hidden="true"></div>
+
+    <div class="app-shell">
+      <!-- TOP BAR -->
+      <header class="top-bar">
+        <div class="greeting-wrap">
+          <p id="greetingText" class="greeting-text">Good Afternoon</p>
+          <span id="topDateShort" class="top-date-short"></span>
+        </div>
+
+        <nav class="top-controls" aria-label="Dashboard controls">
+          <button
+            id="speakTimeBtn"
+            class="icon-btn"
+            type="button"
+            title="Speak current time and date"
+            aria-label="Speak current time and date"
+          >
+            <i data-lucide="volume-2"></i>
+            <span class="btn-label">Speak</span>
+          </button>
+
+          <button
+            id="bgSwitchBtn"
+            class="icon-btn"
+            type="button"
+            title="Switch background wallpaper"
+            aria-label="Switch background wallpaper"
+          >
+            <i data-lucide="image"></i>
+            <span class="btn-label">Wallpaper</span>
+          </button>
+
+          <button
+            id="themeToggleBtn"
+            class="icon-btn"
+            type="button"
+            title="Toggle Dark / Light glass style"
+            aria-label="Toggle Dark or Light glass style"
+          >
+            <i data-lucide="sun-moon"></i>
+            <span class="btn-label">Glass</span>
+          </button>
+
+          <button
+            id="focusModeBtn"
+            class="icon-btn"
+            type="button"
+            title="Toggle Focus Mode (Hide widgets)"
+            aria-label="Toggle Focus Mode"
+            aria-pressed="false"
+          >
+            <i data-lucide="eye-off"></i>
+            <span class="btn-label">Focus</span>
+          </button>
+
+          <button
+            id="settingsBtn"
+            class="icon-btn"
+            type="button"
+            title="Dashboard Settings"
+            aria-label="Open Settings"
+          >
+            <i data-lucide="settings"></i>
+          </button>
+        </nav>
+      </header>
+
+      <!-- CENTER SECTION: CLOCK, DATE & SEARCH -->
+      <section class="center-hero">
+        <div class="clock-block">
+          <div class="clock-display-row">
+            <time id="clockTime" class="clock-time" aria-live="off">00:00:00</time>
+            <span id="clockPeriod" class="clock-period hidden">PM</span>
+          </div>
+          <p id="fullDate" class="full-date">Sunday, December 06, 2026</p>
+        </div>
+
+        <form id="searchForm" class="search-bar glass-panel" role="search">
+          <i data-lucide="search" class="search-icon"></i>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search Google or enter a URL..."
+            aria-label="Search Google or enter a URL"
+            autocomplete="off"
+          />
+          <button type="submit" class="search-submit" aria-label="Search">
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+      </section>
+
+      <!-- BOTTOM SECTION: TASKS + QUICK LINKS -->
+      <main id="widgetsGrid" class="widgets-grid">
+        <!-- LEFT: TO-DO LIST -->
+        <section class="glass-panel widget-card" aria-labelledby="tasksHeading">
+          <div class="widget-header">
+            <div class="widget-title-group">
+              <i data-lucide="check-square" class="widget-icon"></i>
+              <h2 id="tasksHeading">Tasks</h2>
+            </div>
+            <div class="widget-actions">
+              <span id="pendingCount" class="pill-badge">0 pending</span>
+              <button
+                id="clearCompletedBtn"
+                class="text-btn hidden"
+                type="button"
+                title="Remove completed tasks"
+              >
+                Clear done
+              </button>
+            </div>
+          </div>
+
+          <form id="taskForm" class="task-form">
+            <input
+              type="text"
+              id="taskInput"
+              class="glass-input"
+              placeholder="Add a task and press Enter..."
+              aria-label="New task"
+              autocomplete="off"
+              maxlength="120"
+            />
+            <button type="submit" class="action-btn" aria-label="Add task">
+              <i data-lucide="plus"></i>
+            </button>
+          </form>
+          <p id="taskFeedback" class="feedback-msg hidden" role="status"></p>
+
+          <ul id="taskList" class="task-list"></ul>
+
+          <div id="emptyTasksState" class="empty-state hidden">
+            <i data-lucide="sparkles"></i>
+            <p>All clear! Add a task to get started.</p>
+          </div>
+        </section>
+
+        <!-- RIGHT: QUICK LINKS / SHORTCUTS -->
+        <section class="glass-panel widget-card" aria-labelledby="linksHeading">
+          <div class="widget-header">
+            <div class="widget-title-group">
+              <i data-lucide="compass" class="widget-icon"></i>
+              <h2 id="linksHeading">Quick Links</h2>
+            </div>
+            <button
+              id="toggleAddLinkBtn"
+              class="pill-btn"
+              type="button"
+              aria-expanded="false"
+            >
+              <i data-lucide="plus"></i>
+              <span>Add</span>
+            </button>
+          </div>
+
+          <!-- Inline Add Shortcut Form -->
+          <form id="addLinkForm" class="add-link-form hidden">
+            <input
+              type="text"
+              id="linkNameInput"
+              class="glass-input"
+              placeholder="Name (e.g., Notion)"
+              aria-label="Shortcut name"
+              maxlength="24"
+              required
+            />
+            <input
+              type="text"
+              id="linkUrlInput"
+              class="glass-input"
+              placeholder="URL (e.g., notion.so)"
+              aria-label="Shortcut URL"
+              required
+            />
+            <div class="add-link-actions">
+              <button type="submit" class="primary-btn">Save</button>
+              <button id="cancelAddLinkBtn" type="button" class="secondary-btn">
+                Cancel
+              </button>
+            </div>
+            <p id="linkFeedback" class="feedback-msg hidden" role="alert"></p>
+          </form>
+
+          <div id="linksGrid" class="links-grid"></div>
+        </section>
+      </main>
+
+      <!-- FOOTER: MOTIVATIONAL QUOTE -->
+      <footer id="quoteFooter" class="quote-footer">
+        <p id="quoteText" class="quote-text"></p>
+      </footer>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="glass-panel modal-card">
+        <div class="modal-header">
+          <h2 id="settingsTitle">Dashboard Settings</h2>
+          <button id="closeSettingsBtn" class="icon-btn-sm" type="button" aria-label="Close settings">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <form id="settingsForm" class="settings-form">
+          <div class="form-field">
+            <label for="usernameInput">Your Name (for Greeting)</label>
+            <input
+              type="text"
+              id="usernameInput"
+              class="glass-input"
+              placeholder="e.g., Alex"
+              maxlength="30"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="clockFormatSelect">Clock Format</label>
+            <select id="clockFormatSelect" class="glass-input">
+              <option value="24">24-Hour (13:45:09)</option>
+              <option value="12">12-Hour (01:45:09 PM)</option>
+            </select>
+          </div>
+
+          <div class="form-field checkbox-field">
+            <label class="checkbox-label">
+              <input type="checkbox" id="bgBlurToggle" />
+              <span>Subtle background blur</span>
+            </label>
+          </div>
+
+          <div class="form-field checkbox-field">
+            <label class="checkbox-label">
+              <input type="checkbox" id="hourlyVoiceToggle" />
+              <span>Speak time &amp; date every hour</span>
+            </label>
+          </div>
+
+          <div class="modal-footer">
+            <button type="submit" class="primary-btn">Save Preferences</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
